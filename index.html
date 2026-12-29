@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LTM Factory 360: producción, calidad y logística en un solo sistema</title>
+<meta name="description" content="Sistema para gestionar producción, calidad y logística en empresas de cualquier rubro. Contratás sólo los módulos que usás, con ERP o sin él.">
+<meta name="theme-color" content="#6A00A8">
+<meta property="og:title" content="LTM Factory 360">
+<meta property="og:description" content="Toda la planta, en un solo sistema. En desarrollo por LTM Software.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ltm-software.github.io/ltm-factory-360-web/portada.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/lato-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <a class="marca" href="#inicio" aria-label="LTM Factory 360, inicio">
+    <svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><path d="M3 4l8 7-8 7M14 20h16"/></svg>
+    <span>LTM Factory 360</span>
+  </a>
+  <nav aria-label="Secciones">
+    <a href="#recorrido">Cómo funciona</a>
+    <a href="#modulos">Módulos</a>
+    <a href="#conexion">Sin internet</a>
+    <a href="#integrar">Integraciones</a>
+    <a href="#estado">Estado</a>
+  </nav>
+  <a class="boton chico" href="#contacto">Hablar con LTM</a>
+</header>
+
+<main id="contenido">
+
+<section class="portada" id="inicio">
+  <div class="portada-texto">
+    <h1>Toda la planta, en un solo sistema.</h1>
+    <p>Producción, calidad y logística para empresas de cualquier rubro. Contratás sólo los módulos que usás, con ERP o sin él.</p>
+    <div class="acciones">
+      <a class="boton claro" href="#recorrido">Ver cómo funciona</a>
+      <a class="enlace-claro" href="#estado">En desarrollo: ver en qué etapa está</a>
+    </div>
+  </div>
+  <svg class="escena" id="escena-portada" viewBox="-460 -135 1130 710" role="img" aria-label="Dibujo de una planta: entra material, pasa por la máquina, el control de calidad y las estanterías, y sale en un camión"></svg>
+</section>
+
+<section class="recorrido" id="recorrido">
+  <div class="intro">
+    <h2>Seguí un lote, del pedido al camión</h2>
+    <p>Cada área anota lo suyo una sola vez y las demás ya lo ven. Elegí un rubro: cambian los datos, el sistema es el mismo.</p>
+    <div class="rubros" role="radiogroup" aria-label="Rubro"></div>
+  </div>
+  <div class="historia">
+    <div class="fija">
+      <svg class="escena" id="escena-historia" viewBox="-460 -135 1130 710" aria-hidden="true"></svg>
+      <div class="libro" aria-live="polite">
+        <div class="libro-cabeza"><strong>Lo que quedó registrado</strong><span>Datos de ejemplo</span></div>
+        <ol id="libro"></ol>
+      </div>
+    </div>
+    <ol class="pasos">
+      <li data-paso="0"><h3>Entra un pedido</h3><p>Ventas lo carga y el sistema dice qué se cubre con stock y qué hay que fabricar. Planificación arma la orden sobre un calendario que conoce turnos, feriados y máquinas ocupadas.</p></li>
+      <li data-paso="1"><h3>Llega el material</h3><p>Se recibe con el lector y sale con su etiqueta: lote, vencimiento, proveedor y lugar. Si hay que controlarlo, queda retenido y nadie lo puede usar todavía.</p></li>
+      <li data-paso="2"><h3>Se fabrica</h3><p>El operario declara en la tablet de su puesto lo que salió, lo que se descartó y por qué se paró. De ahí salen el avance de la orden y el OEE.</p></li>
+      <li data-paso="3"><h3>Se controla</h3><p>El sistema avisa cuándo toca medir. Si un valor sale de rango, abre un desvío y puede retener el lote en el momento, sin esperar a que alguien llame.</p></li>
+      <li data-paso="4"><h3>Se guarda</h3><p>El depósito recibe la tarea con el lugar sugerido, según espacio, rotación y reglas propias. Cada movimiento cambia el stock a la vista de todos.</p></li>
+      <li data-paso="5"><h3>Se despacha</h3><p>Se prepara, se carga y sale con sus documentos. Meses después, con el número de lote, ves qué material llevaba, quién lo midió y a qué cliente llegó.</p></li>
+    </ol>
+  </div>
+  <p class="cierre">Lo registrado no se borra ni se pisa. Un error se corrige con otro registro, y los dos quedan con nombre y hora.</p>
+</section>
+
+<section class="modulos" id="modulos">
+  <div class="intro">
+    <h2>Armá tu sistema</h2>
+    <p>Prendé lo que necesitás. Un módulo apagado desaparece de menús y permisos, y no borra datos. Si falta el de al lado, el resto sigue funcionando.</p>
+  </div>
+  <div class="resumen" aria-live="polite"><p id="resumen"></p><div class="barra-mod" id="barra-mod" aria-hidden="true"></div></div>
+  <div id="lista-modulos"></div>
+</section>
+
+<section class="conexion" id="conexion">
+  <div class="intro">
+    <h2>Se corta internet. La planta sigue.</h2>
+    <p>Un equipo chico en la planta recibe lo que se declara y se mueve, maneja impresoras y balanzas, y manda todo a la nube cuando vuelve la conexión. Probalo.</p>
+    <button class="boton amarillo" id="cortar" type="button">Cortar internet</button>
+  </div>
+  <div class="red" id="red">
+    <div class="nodo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="26" rx="3"/><path d="M13 27h9M13 21h15M20 41h8"/></svg><strong>Tablet del operario</strong><span><b id="n-tablet">0</b> registros hechos</span></div>
+    <div class="cable" id="cable-1"></div>
+    <div class="nodo"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="12" rx="2"/><rect x="8" y="26" width="32" height="12" rx="2"/><path d="M14 16h1M14 32h1M24 16h10M24 32h10"/></svg><strong>Nodo de planta</strong><span><b id="n-cola">0</b> esperando</span><div class="cola" id="cola" aria-hidden="true"></div></div>
+    <div class="cable" id="cable-2"></div>
+    <div class="nodo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 36h21a8 8 0 0 0 1-16 12 12 0 0 0-23-2 9 9 0 0 0 1 18z"/></svg><strong>Nube</strong><span><b id="n-nube">0</b> guardados</span></div>
+  </div>
+  <p class="red-estado" id="red-estado" role="status">Con conexión: cada registro llega a la nube en el momento.</p>
+  <p class="nota">Planificar y configurar sí necesitan conexión. Si dos registros se contradicen al volver, el sistema muestra los dos y decide un responsable: no gana el último.</p>
+</section>
+
+<section class="roles" id="roles">
+  <div class="intro">
+    <h2>Cada persona ve sólo lo suyo</h2>
+    <p>La misma información, con otra pantalla según quién sos y dónde estás parado. Antes de confirmar algo importante, el sistema muestra qué va a pasar.</p>
+  </div>
+  <div class="mesa">
+    <figure class="ap web">
+      <div class="ap-pantalla" aria-hidden="true">
+        <div class="gantt">
+          <div class="g-cab"><span></span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span></div>
+          <div class="g-fila"><span>Línea 1</span><i style="--a:0;--b:34" class="v">118</i><i style="--a:37;--b:42">121</i></div>
+          <div class="g-fila"><span>Línea 2</span><i style="--a:8;--b:20">119</i><i style="--a:29;--b:10" class="par">Paro</i><i style="--a:41;--b:50" class="v">122</i></div>
+          <div class="g-fila"><span>Línea 3</span><i style="--a:0;--b:58">120</i><i style="--a:62;--b:30">124</i></div>
+          <div class="g-ahora"></div>
+        </div>
+      </div>
+      <figcaption><strong>Quien planifica, en la web.</strong> Arrastra órdenes y ve qué falta antes de confirmar.</figcaption>
+    </figure>
+    <figure class="ap tablet">
+      <div class="ap-pantalla" aria-hidden="true">
+        <div class="op"><small>Línea 1, orden 118</small><b id="op-num">842</b><small>de 1.200 buenas</small><div class="op-barra"><i id="op-barra"></i></div><div class="op-bot"><span>Contar</span><span>Descartar</span><span>Parar</span></div></div>
+      </div>
+      <figcaption><strong>El operario, en su puesto.</strong> Números grandes y pocos botones. Entra con credencial y PIN.</figcaption>
+    </figure>
+    <figure class="ap lector">
+      <div class="ap-pantalla" aria-hidden="true">
+        <div class="lec"><small>Tarea 3 de 8</small><b>Llevar a <span class="junto">B-02-1</span></b><div class="cod"><i></i></div><small>Escaneá el lugar</small></div>
+      </div>
+      <figcaption><strong>El depósito, con el lector.</strong> Un paso por pantalla: avanza al escanear.</figcaption>
+    </figure>
+  </div>
+  <p class="nota">Pantallas ilustrativas. También hay celular para supervisores, y un portal donde clientes y proveedores piden turno, bajan certificados o confirman pedidos.</p>
+</section>
+
+<section class="reglas" id="reglas">
+  <div class="intro">
+    <h2>Se adapta sin programar</h2>
+    <p>Estados, campos, formularios, etiquetas y códigos llevan los nombres de tu empresa. Y las reglas se arman como una frase. Armá una y simulala antes de publicarla.</p>
+  </div>
+  <form class="frase" id="frase">
+    <label>Cuando <select id="r-cuando"><option value="peso">se mide el peso</option><option value="vence">un lote está por vencer</option><option value="paro">una máquina se para</option></select></label>
+    <label>y <select id="r-si"></select></label>
+    <label>entonces <select id="r-hacer"></select></label>
+    <button class="boton" type="submit">Simular</button>
+  </form>
+  <p class="sim" id="sim" role="status">Todavía no simulaste nada.</p>
+  <div class="dos">
+    <p><strong>Empezás con una plantilla de tu rubro,</strong> no con una pantalla vacía. Después cambiás lo que haga falta.</p>
+    <p><strong>¿Algo muy tuyo?</strong> Podés tener una edición propia, instalada donde quieras, que sigue recibiendo las mejoras del producto.</p>
+  </div>
+</section>
+
+<section class="integrar" id="integrar">
+  <div class="intro">
+    <h2>Con tu ERP, o sin ninguno</h2>
+  </div>
+  <div class="erp">
+    <div>
+      <h3>Si ya tenés ERP</h3>
+      <p>El sistema le informa lo que pasó en la planta y trae pedidos y artículos. El primero es SAP Business One.</p>
+      <p><strong>Si el ERP se cae, nada se frena.</strong> Los envíos esperan en una cola, y si rechaza uno, se abre una tarea para una persona.</p>
+    </div>
+    <div>
+      <h3>Si no tenés</h3>
+      <p>Genera sus propios documentos y suma ventas, compras, costos y contabilidad: asientos, bancos, cierres y balances.</p>
+      <p>Los impuestos vienen en un paquete por país. El primero es Argentina.</p>
+    </div>
+  </div>
+  <div class="codigo">
+    <div>
+      <h3>Para tus programadores</h3>
+      <p>API pública sin cargo por uso, avisos automáticos a tu sistema y un SDK en TypeScript. También podés subir tu propia integración en un zip: corre aislada y sólo hace lo que le autorizaste.</p>
+    </div>
+<pre tabindex="0" aria-label="Ejemplo de aviso automático"><code>{
+  <i>"tipo"</i>: "logistica.despacho_confirmado",
+  <i>"version"</i>: 1,
+  <i>"ocurrio"</i>: "2027-03-04T14:22:10-03:00",
+  <i>"registro"</i>: { "tipo": "despacho", "orden": 7 }
+}</code></pre>
+  </div>
+</section>
+
+<section class="confianza">
+  <h2>Quién vio, quién cambió, quién autorizó</h2>
+  <ul>
+    <li><strong>Cada empresa, separada.</strong> La propia base de datos impide que una vea lo de otra.</li>
+    <li><strong>Permisos por planta y por tarea.</strong> Nadie autoriza lo que hizo.</li>
+    <li><strong>Historial completo.</strong> Cada cambio guarda quién, cuándo y qué valor tenía antes.</li>
+    <li><strong>Soporte a la vista.</strong> Cuando entra alguien de LTM, también queda registrado.</li>
+  </ul>
+</section>
+
+<section class="estado" id="estado">
+  <div class="intro">
+    <h2>En qué estado está</h2>
+    <p>El sistema está diseñado y todavía no se puede usar. Están escritas sus 456 funciones, y la construcción va por etapas que terminan en algo que se puede mostrar.</p>
+  </div>
+  <ol class="etapas" start="0">
+    <li class="ahora"><strong>Cimientos</strong><span>Empresas, usuarios, permisos e idiomas. Es lo que sigue.</span></li>
+    <li><strong>Modelo y configuración</strong><span>Artículos, lugares, lotes y libro de stock.</span></li>
+    <li><strong>Primer recorrido completo</strong><span>Del pedido al despacho, en web y tablet. Primera demostración.</span></li>
+    <li><strong>Planta conectada</strong><span>Balanzas, lectores, impresoras y trabajo sin internet.</span></li>
+    <li><strong>Producción, calidad y logística a fondo</strong><span>Planificación, OEE, muestreo, certificados, muelles y conteos.</span></li>
+    <li><strong>Reglas propias</strong><span>Editor con simulación y tableros.</span></li>
+    <li><strong>Complementos</strong><span>Ventas, compras, mantenimiento, costos y contabilidad.</span></li>
+    <li><strong>SAP y versión 1</strong><span>Conector, plantillas por rubro, manuales y revisión de seguridad externa.</span></li>
+  </ol>
+</section>
+
+<section class="contacto" id="contacto">
+  <h2>¿Tu planta trabaja distinto? Contanos cómo.</h2>
+  <p>Buscamos empresas que quieran probarlo primero y opinar mientras se construye.</p>
+  <a class="boton claro" href="tel:+5491151993106">Llamar al +54 9 11 5199-3106</a>
+</section>
+</main>
+
+<footer>
+  <span>LTM Software, Av. Presidente Roque Sáenz Peña 943</span>
+  <span>SAP y SAP Business One son marcas de SAP SE.</span>
+</footer>
+<script src="planta.js"></script>
+</body>
+</html>
